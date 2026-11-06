@@ -65,7 +65,7 @@ _URL_MAPPINGS = {
 }
 
 
-def url(project_name, protocol="git", org_name="OCA"):
+def url(project_name, protocol="git", org_name="Spearhead-Odoo"):
     """get the URL for an OCA project repository"""
     return _URL_MAPPINGS[protocol] % (org_name, project_name)
 
@@ -75,7 +75,9 @@ class BranchNotFoundError(RuntimeError):
 
 
 @contextmanager
-def temporary_clone(project_name, branch=None, protocol="git", org_name="OCA"):
+def temporary_clone(
+    project_name, branch=None, protocol="git", org_name="Spearhead-Odoo"
+):
     """context manager that clones a git branch and cd to it, with cache"""
     # init cache directory
     cache_dir = appdirs.user_cache_dir("oca-mqt")
